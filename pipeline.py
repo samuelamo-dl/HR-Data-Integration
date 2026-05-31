@@ -1,5 +1,6 @@
 from datetime import datetime
 import logging
+import shutil
 
 from clean import clean_dataframe
 from config import CONFIG, ensure_directories
@@ -28,6 +29,13 @@ logger = setup_logging()
 
 def export_html_quality_report(df, path):
     df.to_html(path, index=False)
+
+
+def replace_output_path(path):
+    if path.is_dir():
+        shutil.rmtree(path)
+    elif path.exists():
+        path.unlink()
 
 
 def run_pipeline():
@@ -61,12 +69,16 @@ def run_pipeline():
 
     generate_visual_report(deduped, quality_report, CONFIG["output_dir"])
 
+    golden_dataset_path = CONFIG["output_dir"] / "golden_employee_dataset.parquet"
+    replace_output_path(golden_dataset_path)
     deduped.to_parquet(
-        CONFIG["output_dir"] / "golden_employee_dataset.parquet",
+        golden_dataset_path,
         index=False,
         engine="pyarrow",
         partition_cols=["company_origin"],
     )
+    deduped.to_csv(CONFIG["output_dir"] / "golden_employee_dataset.csv", index=False)
+
     ghost_report[["source_employee_id", "full_name", "salary_usd_annual", "ghost_flag_reason"]].rename(
         columns={"source_employee_id": "payroll_employee_id", "full_name": "name"}
     ).to_csv(CONFIG["output_dir"] / "ghost_employees.csv", index=False)

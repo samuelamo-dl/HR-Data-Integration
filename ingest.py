@@ -16,6 +16,16 @@ def _dead_letter(message: str) -> None:
 
 
 def ingest_globaltech_hris(filepath: Path) -> pd.DataFrame:
+    """Load the GlobalTech Workday CSV export.
+
+    Parameters:
+        filepath: Path to `globaltech_workday.csv`, encoded as UTF-8.
+
+    Returns:
+        A raw DataFrame tagged with `source_system`, `company_origin`, and
+        `source_employee_id`. Returns an empty DataFrame and logs a dead-letter
+        warning if the file is missing or malformed.
+    """
     try:
         df = pd.read_csv(filepath, encoding="utf-8")
         df["source_system"] = "globaltech_hris"
@@ -28,6 +38,18 @@ def ingest_globaltech_hris(filepath: Path) -> pd.DataFrame:
 
 
 def ingest_acquiredco_json(filepath: Path, page_size: int = 50) -> pd.DataFrame:
+    """Load the AcquiredCo BambooHR JSON export using simulated pagination.
+
+    Parameters:
+        filepath: Path to `acquiredco_bamboohr.json`. The file is expected to
+            contain a top-level `employees` list.
+        page_size: Number of employee records to process per simulated API page.
+
+    Returns:
+        A raw DataFrame tagged with `source_system`, `company_origin`, and
+        `source_employee_id`. Returns an empty DataFrame and logs a dead-letter
+        warning if the file is missing or malformed.
+    """
     try:
         raw = json.loads(filepath.read_text(encoding="utf-8"))
         employees = raw.get("employees", [])
@@ -47,6 +69,16 @@ def ingest_acquiredco_json(filepath: Path, page_size: int = 50) -> pd.DataFrame:
 
 
 def ingest_payroll_excel(filepath: Path) -> pd.DataFrame:
+    """Load the combined ADP payroll Excel export.
+
+    Parameters:
+        filepath: Path to `adp_payroll.xlsx`.
+
+    Returns:
+        A raw DataFrame tagged with `source_system`, inferred `company_origin`,
+        and `source_employee_id`. Returns an empty DataFrame and logs a
+        dead-letter warning if the file is missing or malformed.
+    """
     try:
         df = pd.read_excel(filepath)
         df["source_system"] = "payroll"
@@ -59,6 +91,18 @@ def ingest_payroll_excel(filepath: Path) -> pd.DataFrame:
 
 
 def ingest_benefits_xml(filepath: Path) -> pd.DataFrame:
+    """Load the MedShield benefits XML export.
+
+    Parameters:
+        filepath: Path to `medshield_benefits.xml`. The file is expected to
+            contain `employee` elements with employee ID, email, enrollment, and
+            hire-date children.
+
+    Returns:
+        A raw DataFrame tagged with `source_system`, `company_origin`, and
+        `source_employee_id`. Returns an empty DataFrame and logs a dead-letter
+        warning if the file is missing or malformed.
+    """
     try:
         tree = ET.parse(filepath)
         root = tree.getroot()
@@ -81,6 +125,25 @@ def ingest_benefits_xml(filepath: Path) -> pd.DataFrame:
 
 
 def align_schema(df: pd.DataFrame, source_name: str) -> pd.DataFrame:
+    """Map source-specific fields to the standard employee schema.
+
+    Mapping decisions:
+        - `department_code` and `department` both become `department_raw`; final
+          taxonomy mapping happens in `clean.standardize_department`.
+        - `salary` becomes `salary_raw` so the original value is retained before
+          numeric parsing and currency conversion.
+        - Payroll `name` becomes `full_name`; first and last names are derived
+          later during cleaning when needed.
+        - Missing standard columns are added as nulls so every source can be
+          concatenated without dropping fields.
+
+    Parameters:
+        df: Raw DataFrame from one ingestion function.
+        source_name: Human-readable source label for logging record counts.
+
+    Returns:
+        DataFrame containing exactly the configured `STANDARD_SCHEMA` columns.
+    """
     mapping = {
         "department_code": "department_raw",
         "department": "department_raw",

@@ -1,0 +1,150 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>check</th>
+      <th>description</th>
+      <th>total</th>
+      <th>passed</th>
+      <th>failed</th>
+      <th>pass_rate</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NOT NULL: employee_id</td>
+      <td>Employee ID must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NOT NULL: first_name</td>
+      <td>First name must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NOT NULL: last_name</td>
+      <td>Last name must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NOT NULL: email</td>
+      <td>Email must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NOT NULL: department</td>
+      <td>Department must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NOT NULL: country</td>
+      <td>Country must exist</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>UNIQUE: email</td>
+      <td>Email must be unique post-dedup</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>UNIQUE: employee_id</td>
+      <td>Employee ID must be unique post-dedup</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>VALUES IN SET: employment_type</td>
+      <td>Employment type must be valid</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>VALUES IN SET: currency</td>
+      <td>Currency must be valid</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>REGEX: email</td>
+      <td>Email format must be valid</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>REGEX: employee_id</td>
+      <td>Employee ID format must be valid</td>
+      <td>620</td>
+      <td>620</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>NUMERIC RANGE: salary_usd_annual</td>
+      <td>Salary must be within plausible range</td>
+      <td>620</td>
+      <td>585</td>
+      <td>35</td>
+      <td>0.9435</td>
+      <td>FAIL</td>
+    </tr>
+    <tr>
+      <td>DATE RANGE: hire_date</td>
+      <td>Hire date must be valid</td>
+      <td>559</td>
+      <td>559</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+    <tr>
+      <td>REFERENTIAL INTEGRITY: manager_id</td>
+      <td>Manager ID must refer to an existing employee</td>
+      <td>477</td>
+      <td>477</td>
+      <td>0</td>
+      <td>1.0000</td>
+      <td>PASS</td>
+    </tr>
+  </tbody>
+</table>

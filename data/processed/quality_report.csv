@@ -1,0 +1,16 @@
+check,description,total,passed,failed,pass_rate,status
+NOT NULL: employee_id,Employee ID must exist,620,620,0,1.0,PASS
+NOT NULL: first_name,First name must exist,620,620,0,1.0,PASS
+NOT NULL: last_name,Last name must exist,620,620,0,1.0,PASS
+NOT NULL: email,Email must exist,620,620,0,1.0,PASS
+NOT NULL: department,Department must exist,620,620,0,1.0,PASS
+NOT NULL: country,Country must exist,620,620,0,1.0,PASS
+UNIQUE: email,Email must be unique post-dedup,620,620,0,1.0,PASS
+UNIQUE: employee_id,Employee ID must be unique post-dedup,620,620,0,1.0,PASS
+VALUES IN SET: employment_type,Employment type must be valid,620,620,0,1.0,PASS
+VALUES IN SET: currency,Currency must be valid,620,620,0,1.0,PASS
+REGEX: email,Email format must be valid,620,620,0,1.0,PASS
+REGEX: employee_id,Employee ID format must be valid,620,620,0,1.0,PASS
+NUMERIC RANGE: salary_usd_annual,Salary must be within plausible range,620,585,35,0.9435,FAIL
+DATE RANGE: hire_date,Hire date must be valid,559,559,0,1.0,PASS
+REFERENTIAL INTEGRITY: manager_id,Manager ID must refer to an existing employee,477,477,0,1.0,PASS
