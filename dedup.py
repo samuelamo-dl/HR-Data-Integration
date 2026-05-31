@@ -11,7 +11,8 @@ def deduplicate_exact_id(df: pd.DataFrame) -> pd.DataFrame:
 
     def merge_group(group):
         best = group.iloc[0].copy()
-        for col in df.columns:
+        best["employee_id"] = group.name
+        for col in group.columns:
             if pd.isna(best.get(col)):
                 non_null = group[col].dropna()
                 if len(non_null) > 0:
@@ -22,7 +23,7 @@ def deduplicate_exact_id(df: pd.DataFrame) -> pd.DataFrame:
 
     return (
         df.groupby("employee_id", sort=False)
-        .apply(merge_group, include_groups=False)
+        .apply(merge_group)
         .reset_index(drop=True)
     )
 

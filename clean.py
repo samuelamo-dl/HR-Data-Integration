@@ -30,8 +30,11 @@ def namespace_employee_id(source_employee_id, company_origin):
     if pd.isna(source_employee_id):
         return np.nan
     prefix = "GT" if company_origin == "GlobalTech" else "AC"
-    digits = str(source_employee_id).strip()
-    digits = re.sub(r"[^\d]", "", digits)
+    raw_id = str(source_employee_id).strip()
+    if re.fullmatch(r"\d+(\.0+)?", raw_id):
+        digits = str(int(float(raw_id)))
+    else:
+        digits = re.sub(r"[^\d]", "", raw_id)
     if digits == "":
         return np.nan
     return f"{prefix}-{int(digits):06d}"
@@ -98,6 +101,10 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
     df["employee_id"] = df.apply(
         lambda r: namespace_employee_id(r["source_employee_id"], r["company_origin"]),
+        axis=1,
+    )
+    df["manager_id"] = df.apply(
+        lambda r: namespace_employee_id(r["manager_id"], r["company_origin"]),
         axis=1,
     )
 
