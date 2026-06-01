@@ -125,3 +125,13 @@
 2026-05-31 18:53:07,867 [INFO] benefits: 300 records after schema alignment
 2026-05-31 18:53:07,874 [INFO] Combined ingestion total: 1540
 2026-05-31 18:53:37,476 [INFO] Pipeline finished in 29.9s
+2026-05-31 18:55:48,033 [INFO] GLOBALTECH HR INTEGRATION PIPELINE STARTED
+2026-05-31 18:55:48,048 [INFO] globaltech_hris: 500 records after schema alignment
+2026-05-31 18:55:48,051 [INFO] Simulated API page 1: 50 records
+2026-05-31 18:55:48,051 [INFO] Simulated API page 2: 50 records
+2026-05-31 18:55:48,051 [INFO] Simulated API page 3: 20 records
+2026-05-31 18:55:48,060 [INFO] acquiredco_hris: 120 records after schema alignment
+2026-05-31 18:55:48,311 [INFO] payroll: 620 records after schema alignment
+2026-05-31 18:55:48,324 [INFO] benefits: 300 records after schema alignment
+2026-05-31 18:55:48,330 [INFO] Combined ingestion total: 1540
+2026-05-31 18:56:18,411 [INFO] Pipeline finished in 30.4s
